@@ -1,0 +1,23 @@
+<div class="kpi-card">
+    <h4>Monthly KPI</h4>
+    <div class="progress">
+        <div class="progress-fill" style="width: {{ monthly_stats.kpi }}%;"></div>
+    </div>
+    <p>{{ monthly_stats.completed_tasks }}/{{ monthly_stats.total_tasks }} ({{ monthly_stats.kpi }}%)</p>
+</div>
+
+<div class="kpi-card">
+    <h4>Yearly KPI</h4>
+    <div class="progress">
+        <div class="progress-fill" style="width: {{ yearly_stats.kpi }}%;"></div>
+    </div>
+    <p>{{ yearly_stats.completed_tasks }}/{{ yearly_stats.total_tasks }} ({{ yearly_stats.kpi }}%)</p>
+</div>
+
+<div class="kpi-card">
+    <h4>Year Progress</h4>
+    <div class="progress progress-muted">
+        <div class="progress-fill progress-fill-muted" style="width: {{ year_progress }}%;"></div>
+    </div>
+    <p>{{ year_progress }}% of this year passed</p>
+</div>

@@ -1,0 +1,92 @@
+<div id="dashboard-root" class="dashboard-grid">
+    <section class="panel panel-main">
+        <div class="day-header">
+            <span class="btn-secondary">Day</span>
+            <h2>{{ selected_date_label }}</h2>
+            <div class="day-nav">
+                <a
+                    class="link-btn"
+                    hx-get="{% url 'day_view' date_str=selected_date|date:'Y-m-d' %}"
+                    hx-push-url="true"
+                    hx-target="#dashboard-root"
+                    hx-swap="outerHTML"
+                    href="{% url 'day_view' date_str=selected_date_iso %}"
+                >
+                    Refresh
+                </a>
+            </div>
+        </div>
+
+        {% include "planner/partials/day_comment.html" %}
+
+        <div class="table-wrap">
+            <table class="task-table">
+                <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Comment</th>
+                    <th>Time</th>
+                    <th>Remind</th>
+                    <th>Check</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="tasks-body">
+                {% for task in tasks %}
+                    {% include "planner/partials/task_row.html" with task=task %}
+                {% empty %}
+                    {% for _ in blank_rows %}
+                        <tr class="placeholder-row">
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="add-task-block">
+            <form
+                id="add-task-form"
+                class="inline-grid"
+                method="post"
+                hx-post="{% url 'task_add' %}"
+                hx-target="#tasks-body"
+                hx-swap="beforeend"
+            >
+                {% csrf_token %}
+                <input type="hidden" name="date" value="{{ selected_date_iso }}">
+                <input type="text" name="title" placeholder="Task title" required>
+                <input type="text" name="comment" placeholder="Comment (optional)">
+                <input type="time" name="time" required>
+                <input type="time" name="remind_time">
+                <button type="submit" class="btn-primary">+ Add Task</button>
+            </form>
+        </div>
+
+        {% include "planner/partials/kpi_summary.html" %}
+
+        <div class="chart-wrap">
+            <canvas
+                id="kpi-chart"
+                data-start="{{ month_start_iso }}"
+                data-end="{{ month_end_iso }}"
+                data-api-url="{% url 'api_kpi_range' %}"
+            ></canvas>
+        </div>
+    </section>
+
+    <aside class="panel panel-side">
+        <div id="calendar-sidebar">
+            {% include "planner/partials/calendar_sidebar.html" %}
+        </div>
+        <div id="kpi-cards">
+            {% include "planner/partials/kpi_cards.html" %}
+        </div>
+    </aside>
+</div>

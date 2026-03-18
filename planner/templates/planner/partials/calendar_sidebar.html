@@ -1,0 +1,58 @@
+<div class="calendar-box">
+    <div class="calendar-head">
+        <a
+            href="{% url 'day_view' date_str=prev_month_date %}"
+            hx-get="{% url 'day_view' date_str=prev_month_date %}"
+            hx-target="#dashboard-root"
+            hx-swap="outerHTML"
+            hx-push-url="true"
+            class="link-btn"
+        >
+            &lt;
+        </a>
+        <strong>{{ calendar_month_label }}</strong>
+        <a
+            href="{% url 'day_view' date_str=next_month_date %}"
+            hx-get="{% url 'day_view' date_str=next_month_date %}"
+            hx-target="#dashboard-root"
+            hx-swap="outerHTML"
+            hx-push-url="true"
+            class="link-btn"
+        >
+            &gt;
+        </a>
+    </div>
+    <table class="mini-calendar">
+        <thead>
+        <tr>
+            <th>M</th>
+            <th>T</th>
+            <th>W</th>
+            <th>T</th>
+            <th>F</th>
+            <th>S</th>
+            <th>S</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for week in calendar_weeks %}
+            <tr>
+                {% for day in week %}
+                    <td class="{% if not day.in_month %}muted{% endif %}">
+                        <a
+                            href="{% url 'day_view' date_str=day.date|date:'Y-m-d' %}"
+                            hx-get="{% url 'day_view' date_str=day.date|date:'Y-m-d' %}"
+                            hx-target="#dashboard-root"
+                            hx-swap="outerHTML"
+                            hx-push-url="true"
+                            class="{% if day.is_selected %}selected-day{% endif %}"
+                        >
+                            {{ day.date.day }}
+                        </a>
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

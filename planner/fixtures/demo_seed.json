@@ -1,0 +1,74 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1001,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "demo",
+      "first_name": "Demo",
+      "last_name": "User",
+      "email": "demo@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-03-01T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "planner.userprofile",
+    "pk": 1001,
+    "fields": {
+      "user": 1001,
+      "language": "en",
+      "dark_mode": false,
+      "timezone": "UTC",
+      "created_at": "2026-03-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "planner.task",
+    "pk": 1001,
+    "fields": {
+      "user": 1001,
+      "title": "Plan week goals",
+      "comment": "Define priority tasks for this week.",
+      "date": "2026-03-03",
+      "start_datetime": "2026-03-03T09:00:00Z",
+      "remind_at": "2026-03-03T08:50:00Z",
+      "reminder_sent": false,
+      "completed": true,
+      "created_at": "2026-03-01T09:05:00Z",
+      "updated_at": "2026-03-03T09:10:00Z"
+    }
+  },
+  {
+    "model": "planner.task",
+    "pk": 1002,
+    "fields": {
+      "user": 1001,
+      "title": "Prepare sprint notes",
+      "comment": "Keep summary concise.",
+      "date": "2026-03-04",
+      "start_datetime": "2026-03-04T10:00:00Z",
+      "remind_at": null,
+      "reminder_sent": false,
+      "completed": false,
+      "created_at": "2026-03-01T09:06:00Z",
+      "updated_at": "2026-03-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "planner.daycomment",
+    "pk": 1001,
+    "fields": {
+      "user": 1001,
+      "date": "2026-03-03",
+      "comment": "Strong focus day.",
+      "created_at": "2026-03-03T12:00:00Z",
+      "updated_at": "2026-03-03T12:00:00Z"
+    }
+  }
+]

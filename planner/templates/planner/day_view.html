@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ selected_date_iso }} | Planner Assistant{% endblock %}
+{% block content %}
+<div
+    id="planner-page"
+    data-timezone-endpoint="{% url 'profile_set_timezone' %}"
+    data-kpi-api="{% url 'api_kpi_range' %}"
+>
+    <div id="dashboard-root">
+        {% include "planner/partials/dashboard_content.html" %}
+    </div>
+</div>
+{% endblock %}

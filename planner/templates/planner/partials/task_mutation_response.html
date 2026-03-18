@@ -1,0 +1,12 @@
+{% if task %}
+    {% include "planner/partials/task_row.html" with task=task %}
+{% endif %}
+
+<div id="daily-kpi-summary" class="kpi-summary" hx-swap-oob="outerHTML">
+    <div><strong>Done/Count:</strong> {{ daily_stats.completed_tasks }}/{{ daily_stats.total_tasks }}</div>
+    <div><strong>KPI:</strong> {{ daily_stats.daily_kpi }}%</div>
+</div>
+
+<div id="kpi-cards" hx-swap-oob="outerHTML">
+    {% include "planner/partials/kpi_cards.html" %}
+</div>

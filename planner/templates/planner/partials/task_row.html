@@ -1,0 +1,56 @@
+<tr id="task-row-{{ task.id }}" class="{% if task.completed %}task-completed{% endif %}">
+    <td>
+        <input type="text" name="title" value="{{ task.title }}" form="edit-task-{{ task.id }}" required>
+    </td>
+    <td>
+        <input type="text" name="comment" value="{{ task.comment }}" form="edit-task-{{ task.id }}">
+    </td>
+    <td>
+        <input type="time" name="time" value="{{ task.local_time }}" form="edit-task-{{ task.id }}" required>
+    </td>
+    <td>
+        <input type="time" name="remind_time" value="{{ task.local_remind_time }}" form="edit-task-{{ task.id }}">
+    </td>
+    <td class="cell-center">
+        <form
+            id="toggle-task-{{ task.id }}"
+            method="post"
+            hx-post="{% url 'task_toggle' task_id=task.id %}"
+            hx-target="#task-row-{{ task.id }}"
+            hx-swap="outerHTML"
+        >
+            {% csrf_token %}
+            <input
+                type="checkbox"
+                name="completed"
+                {% if task.completed %}checked{% endif %}
+                onchange="this.form.requestSubmit()"
+            >
+        </form>
+    </td>
+    <td>
+        <div class="row-actions">
+            <form
+                id="edit-task-{{ task.id }}"
+                method="post"
+                hx-post="{% url 'task_edit' task_id=task.id %}"
+                hx-target="#task-row-{{ task.id }}"
+                hx-swap="outerHTML"
+            >
+                {% csrf_token %}
+                <input type="hidden" name="date" value="{{ selected_date_iso }}">
+                <button type="submit" class="btn-secondary">Save</button>
+            </form>
+            <form
+                method="post"
+                hx-post="{% url 'task_delete' task_id=task.id %}"
+                hx-target="#task-row-{{ task.id }}"
+                hx-swap="delete"
+                hx-confirm="Delete this task?"
+            >
+                {% csrf_token %}
+                <button type="submit" class="btn-danger">Delete</button>
+            </form>
+        </div>
+    </td>
+</tr>

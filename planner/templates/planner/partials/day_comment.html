@@ -1,0 +1,20 @@
+<div id="day-comment-box">
+    <form
+        method="post"
+        class="day-comment-form"
+        hx-post="{% url 'daycomment_save' %}"
+        hx-target="#day-comment-box"
+        hx-swap="outerHTML"
+    >
+        {% csrf_token %}
+        <input type="hidden" name="date" value="{{ selected_date_iso }}">
+        <label for="day-comment-text">Day Comment</label>
+        <textarea id="day-comment-text" name="comment" rows="3" placeholder="Notes for this day...">{{ day_comment.comment }}</textarea>
+        <div class="day-comment-actions">
+            <button type="submit" class="btn-secondary">Save Comment</button>
+            {% if saved_message %}
+                <span class="muted">{{ saved_message }}</span>
+            {% endif %}
+        </div>
+    </form>
+</div>
