@@ -7,10 +7,12 @@
             hx-swap="outerHTML"
             hx-push-url="true"
             class="link-btn"
+            aria-label="Previous month"
+            data-i18n-aria-label="calendar.prev_month"
         >
             &lt;
         </a>
-        <strong>{{ calendar_month_label }}</strong>
+        <strong class="calendar-month-label" data-month="{{ selected_date|date:'n' }}" data-year="{{ selected_date|date:'Y' }}">{{ calendar_month_label }}</strong>
         <a
             href="{% url 'day_view' date_str=next_month_date %}"
             hx-get="{% url 'day_view' date_str=next_month_date %}"
@@ -18,6 +20,8 @@
             hx-swap="outerHTML"
             hx-push-url="true"
             class="link-btn"
+            aria-label="Next month"
+            data-i18n-aria-label="calendar.next_month"
         >
             &gt;
         </a>
@@ -25,13 +29,13 @@
     <table class="mini-calendar">
         <thead>
         <tr>
-            <th>M</th>
-            <th>T</th>
-            <th>W</th>
-            <th>T</th>
-            <th>F</th>
-            <th>S</th>
-            <th>S</th>
+            <th data-weekday="1">M</th>
+            <th data-weekday="2">T</th>
+            <th data-weekday="3">W</th>
+            <th data-weekday="4">T</th>
+            <th data-weekday="5">F</th>
+            <th data-weekday="6">S</th>
+            <th data-weekday="7">S</th>
         </tr>
         </thead>
         <tbody>
@@ -45,6 +49,7 @@
                             hx-target="#dashboard-root"
                             hx-swap="outerHTML"
                             hx-push-url="true"
+                            data-date="{{ day.date|date:'Y-m-d' }}"
                             class="{% if day.is_selected %}selected-day{% endif %}"
                         >
                             {{ day.date.day }}

@@ -1,4 +1,5 @@
-from datetime import date, datetime, timedelta
+import json
+from datetime import date, datetime, time as dt_time, timedelta
 from zoneinfo import ZoneInfo
 
 from django.contrib import messages
@@ -17,6 +18,7 @@ from .services import (
     build_calendar_weeks,
     get_daily_kpi,
     get_daily_kpi_series,
+    get_dates_with_tasks,
     get_period_kpi,
     get_user_timezone_name,
     get_year_progress,
@@ -40,7 +42,10 @@ def _build_dashboard_context(user: User, selected_date: date) -> dict:
     for task in tasks:
         local_start = utc_to_local(task.start_datetime, tz_name)
         local_remind = utc_to_local(task.remind_at, tz_name)
-        task.local_time = local_start.strftime("%H:%M") if local_start else ""
+        if local_start and (task.remind_at is not None or local_start.time() != dt_time(0, 0)):
+            task.local_time = local_start.strftime("%H:%M")
+        else:
+            task.local_time = ""
         task.local_time_label = local_start.strftime("%Y-%m-%d %H:%M") if local_start else ""
         task.local_remind_time = local_remind.strftime("%H:%M") if local_remind else ""
     daily = get_daily_kpi(user, selected_date)
@@ -49,6 +54,7 @@ def _build_dashboard_context(user: User, selected_date: date) -> dict:
     monthly = get_period_kpi(user, month_start, month_end)
     yearly = get_period_kpi(user, year_start, year_end)
     year_progress = get_year_progress(selected_date)
+    month_task_counts = get_dates_with_tasks(user, month_start, month_end)
     day_comment = DayComment.objects.filter(user=user, date=selected_date).first()
     if day_comment is None:
         day_comment = DayComment(user=user, date=selected_date)
@@ -71,10 +77,11 @@ def _build_dashboard_context(user: User, selected_date: date) -> dict:
         "month_end": month_end,
         "month_start_iso": month_start.isoformat(),
         "month_end_iso": month_end.isoformat(),
-        "calendar_weeks": build_calendar_weeks(selected_date),
+        "calendar_weeks": build_calendar_weeks(selected_date, month_task_counts),
         "calendar_month_label": selected_date.strftime("%B %Y"),
         "prev_month_date": prev_month_date.isoformat(),
         "next_month_date": next_month_date.isoformat(),
+        "task_dates_map_json": json.dumps({task_date.isoformat(): count for task_date, count in month_task_counts.items()}),
         "timezone_name": tz_name,
     }
 
@@ -92,6 +99,22 @@ def _render_task_mutation_response(request: HttpRequest, selected_date: date, ta
     response = render(request, "planner/partials/task_mutation_response.html", context)
     response["HX-Trigger"] = "kpi-updated"
     return response
+
+
+def _render_dashboard_response(request: HttpRequest, selected_date: date) -> HttpResponse:
+    response = render(
+        request,
+        "planner/partials/dashboard_content.html",
+        _build_dashboard_context(request.user, selected_date),
+    )
+    response["HX-Trigger"] = "kpi-updated"
+    return response
+
+
+def _is_htmx(request: HttpRequest) -> bool:
+    hx_request = str(request.headers.get("HX-Request", "")).lower() == "true"
+    hx_current_url = bool(request.headers.get("HX-Current-URL"))
+    return hx_request or hx_current_url
 
 
 def register_view(request: HttpRequest) -> HttpResponse:
@@ -118,7 +141,7 @@ def home(request: HttpRequest) -> HttpResponse:
 def day_view(request: HttpRequest, date_str: str) -> HttpResponse:
     selected_date = _parse_iso_date(date_str)
     context = _build_dashboard_context(request.user, selected_date)
-    template_name = "planner/partials/dashboard_content.html" if request.headers.get("HX-Request") == "true" else "planner/day_view.html"
+    template_name = "planner/partials/dashboard_content.html" if _is_htmx(request) else "planner/day_view.html"
     return render(request, template_name, context)
 
 
@@ -127,12 +150,14 @@ def day_view(request: HttpRequest, date_str: str) -> HttpResponse:
 def task_add(request: HttpRequest) -> HttpResponse:
     form = TaskInputForm(request.POST)
     if not form.is_valid():
+        if not _is_htmx(request):
+            return HttpResponseBadRequest(form.errors.as_json())
         return HttpResponseBadRequest(form.errors.as_json())
     tz_name = get_user_timezone_name(request.user)
     selected_date = form.cleaned_data["date"]
-    start_utc = local_date_time_to_utc(selected_date, form.cleaned_data["time"], tz_name)
-    remind_time = form.cleaned_data.get("remind_time")
-    remind_utc = local_date_time_to_utc(selected_date, remind_time, tz_name) if remind_time else None
+    selected_time = form.cleaned_data.get("time")
+    start_utc = local_date_time_to_utc(selected_date, selected_time or dt_time(0, 0), tz_name)
+    remind_utc = local_date_time_to_utc(selected_date, selected_time, tz_name) if selected_time else None
     if remind_utc and remind_utc < timezone.now() - timedelta(minutes=1):
         return HttpResponseBadRequest("Reminder time cannot be in the past.")
 
@@ -147,7 +172,9 @@ def task_add(request: HttpRequest) -> HttpResponse:
             reminder_sent=False,
             completed=False,
         )
-    return _render_task_mutation_response(request, selected_date, task=task)
+    if not _is_htmx(request):
+        return redirect("day_view", date_str=selected_date.isoformat())
+    return _render_dashboard_response(request, selected_date)
 
 
 @login_required
@@ -156,6 +183,8 @@ def task_toggle(request: HttpRequest, task_id: int) -> HttpResponse:
     task = get_object_or_404(Task, id=task_id, user=request.user)
     task.completed = not task.completed
     task.save(update_fields=["completed", "updated_at"])
+    if not _is_htmx(request):
+        return JsonResponse({"ok": True, "task_id": task.id, "completed": task.completed})
     return _render_task_mutation_response(request, task.date, task=task)
 
 
@@ -169,9 +198,9 @@ def task_edit(request: HttpRequest, task_id: int) -> HttpResponse:
 
     tz_name = get_user_timezone_name(request.user)
     selected_date = form.cleaned_data["date"]
-    start_utc = local_date_time_to_utc(selected_date, form.cleaned_data["time"], tz_name)
-    remind_time = form.cleaned_data.get("remind_time")
-    remind_utc = local_date_time_to_utc(selected_date, remind_time, tz_name) if remind_time else None
+    selected_time = form.cleaned_data.get("time")
+    start_utc = local_date_time_to_utc(selected_date, selected_time or dt_time(0, 0), tz_name)
+    remind_utc = local_date_time_to_utc(selected_date, selected_time, tz_name) if selected_time else None
     if remind_utc and remind_utc < timezone.now() - timedelta(minutes=1):
         return HttpResponseBadRequest("Reminder time cannot be in the past.")
 
@@ -185,6 +214,8 @@ def task_edit(request: HttpRequest, task_id: int) -> HttpResponse:
         if previous_remind != remind_utc:
             task.reminder_sent = False
         task.save()
+    if not _is_htmx(request):
+        return JsonResponse({"ok": True, "task_id": task.id})
     return _render_task_mutation_response(request, selected_date, task=task)
 
 
@@ -195,6 +226,8 @@ def task_delete(request: HttpRequest, task_id: int) -> HttpResponse:
     selected_date = task.date
     with transaction.atomic():
         task.delete()
+    if not _is_htmx(request):
+        return JsonResponse({"ok": True, "task_id": task_id, "deleted": True})
     return _render_task_mutation_response(request, selected_date, task=None)
 
 

@@ -2,16 +2,16 @@
 {% block title %}Register | Planner Assistant{% endblock %}
 {% block content %}
 <div class="auth-card">
-    <h1>Create account</h1>
+    <h1 data-i18n="auth.create_account">Create account</h1>
     <form method="post" class="stack-form">
         {% csrf_token %}
         {{ form.non_field_errors }}
-        <label>Username {{ form.username }}</label>
-        <label>Email {{ form.email }}</label>
-        <label>Password {{ form.password1 }}</label>
-        <label>Confirm password {{ form.password2 }}</label>
-        <button type="submit">Register</button>
+        <label><span data-i18n="auth.username">Username</span> {{ form.username }}</label>
+        <label><span data-i18n="auth.email">Email</span> {{ form.email }}</label>
+        <label><span data-i18n="auth.password">Password</span> {{ form.password1 }}</label>
+        <label><span data-i18n="auth.confirm_password">Confirm password</span> {{ form.password2 }}</label>
+        <button type="submit" data-i18n="auth.register">Register</button>
     </form>
-    <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    <p><span data-i18n="auth.already_have_account">Already have an account?</span> <a href="{% url 'login' %}" data-i18n="auth.login">Login</a></p>
 </div>
 {% endblock %}

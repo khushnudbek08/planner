@@ -19,8 +19,7 @@ class TaskInputForm(forms.Form):
     title = forms.CharField(max_length=200, required=True)
     comment = forms.CharField(required=False, widget=forms.TextInput)
     date = forms.DateField(required=True, input_formats=["%Y-%m-%d"])
-    time = forms.TimeField(required=True, input_formats=["%H:%M"])
-    remind_time = forms.TimeField(required=False, input_formats=["%H:%M"])
+    time = forms.TimeField(required=False, input_formats=["%H:%M"])
 
     def clean_title(self):  # noqa: ANN201
         value = self.cleaned_data["title"].strip()

@@ -3,10 +3,14 @@
 {% endif %}
 
 <div id="daily-kpi-summary" class="kpi-summary" hx-swap-oob="outerHTML">
-    <div><strong>Done/Count:</strong> {{ daily_stats.completed_tasks }}/{{ daily_stats.total_tasks }}</div>
-    <div><strong>KPI:</strong> {{ daily_stats.daily_kpi }}%</div>
+    <div><strong data-i18n="kpi.done_count">Done/Count:</strong> {{ daily_stats.completed_tasks }}/{{ daily_stats.total_tasks }}</div>
+    <div><strong data-i18n="kpi.kpi">KPI:</strong> {{ daily_stats.daily_kpi }}%</div>
 </div>
 
 <div id="kpi-cards" hx-swap-oob="outerHTML">
     {% include "planner/partials/kpi_cards.html" %}
+</div>
+
+<div id="calendar-sidebar" hx-swap-oob="outerHTML">
+    {% include "planner/partials/calendar_sidebar.html" %}
 </div>

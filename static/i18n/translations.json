@@ -1,0 +1,262 @@
+﻿{
+  "en": {
+    "app": {
+      "name": "Planner Assistant"
+    },
+    "lang": {
+      "en": "English",
+      "ru": "Russian",
+      "ja": "Japanese",
+      "uz": "Uzbek"
+    },
+    "nav": {
+      "language_selector": "Language selector",
+      "today": "Today",
+      "logout": "Logout"
+    },
+    "auth": {
+      "login": "Login",
+      "register": "Register",
+      "create_account": "Create account",
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "confirm_password": "Confirm password",
+      "no_account": "No account?",
+      "already_have_account": "Already have an account?"
+    },
+    "day_comment": {
+      "title": "Day Comment",
+      "save": "Save Comment",
+      "placeholder": "Notes for this day..."
+    },
+    "task": {
+      "title": "Task",
+      "comment": "Comment",
+      "time": "Time",
+      "check": "Check",
+      "actions": "Actions",
+      "task_title": "Task title",
+      "comment_optional": "Comment (optional)",
+      "add": "+ Add Task",
+      "delete": "Delete",
+      "confirm_delete": "Delete this task?"
+    },
+    "kpi": {
+      "monthly": "Monthly progress",
+      "yearly": "Year progress",
+      "year_progress": "Year Progress",
+      "of_year_passed": "of this year passed",
+      "done_count": "Done/Count:",
+      "kpi": "KPI:"
+    },
+    "calendar": {
+      "prev_month": "Previous month",
+      "next_month": "Next month"
+    },
+    "chart": {
+      "daily_kpi": "Daily KPI (%)"
+    },
+    "common": {
+      "saved": "Saved."
+    },
+    "errors": {
+      "unable_add": "Unable to add task."
+    }
+  },
+  "ru": {
+    "app": {
+      "name": "Помощник Планировщика"
+    },
+    "lang": {
+      "en": "Английский",
+      "ru": "Русский",
+      "ja": "Японский",
+      "uz": "Узбекский"
+    },
+    "nav": {
+      "language_selector": "Выбор языка",
+      "today": "Сегодня",
+      "logout": "Выйти"
+    },
+    "auth": {
+      "login": "Вход",
+      "register": "Регистрация",
+      "create_account": "Создать аккаунт",
+      "username": "Имя пользователя",
+      "email": "Эл. почта",
+      "password": "Пароль",
+      "confirm_password": "Подтвердите пароль",
+      "no_account": "Нет аккаунта?",
+      "already_have_account": "Уже есть аккаунт?"
+    },
+    "day_comment": {
+      "title": "Комментарий дня",
+      "save": "Сохранить комментарий",
+      "placeholder": "Заметки на этот день..."
+    },
+    "task": {
+      "title": "Задача",
+      "comment": "Комментарий",
+      "time": "Время",
+      "check": "Отметка",
+      "actions": "Действия",
+      "task_title": "Название задачи",
+      "comment_optional": "Комментарий (необязательно)",
+      "add": "+ Добавить задачу",
+      "delete": "Удалить",
+      "confirm_delete": "Удалить эту задачу?"
+    },
+    "kpi": {
+      "monthly": "Прогресс месяца",
+      "yearly": "Прогресс года",
+      "year_progress": "Прогресс года",
+      "of_year_passed": "года уже прошло",
+      "done_count": "Выполнено/Всего:",
+      "kpi": "KPI:"
+    },
+    "calendar": {
+      "prev_month": "Предыдущий месяц",
+      "next_month": "Следующий месяц"
+    },
+    "chart": {
+      "daily_kpi": "Дневной KPI (%)"
+    },
+    "common": {
+      "saved": "Сохранено."
+    },
+    "errors": {
+      "unable_add": "Не удалось добавить задачу."
+    }
+  },
+  "ja": {
+    "app": {
+      "name": "プランナーアシスタント"
+    },
+    "lang": {
+      "en": "英語",
+      "ru": "ロシア語",
+      "ja": "日本語",
+      "uz": "ウズベク語"
+    },
+    "nav": {
+      "language_selector": "言語選択",
+      "today": "今日",
+      "logout": "ログアウト"
+    },
+    "auth": {
+      "login": "ログイン",
+      "register": "登録",
+      "create_account": "アカウント作成",
+      "username": "ユーザー名",
+      "email": "メール",
+      "password": "パスワード",
+      "confirm_password": "パスワード確認",
+      "no_account": "アカウントをお持ちでないですか？",
+      "already_have_account": "すでにアカウントをお持ちですか？"
+    },
+    "day_comment": {
+      "title": "日次コメント",
+      "save": "コメントを保存",
+      "placeholder": "この日のメモ..."
+    },
+    "task": {
+      "title": "タスク",
+      "comment": "コメント",
+      "time": "時間",
+      "check": "チェック",
+      "actions": "操作",
+      "task_title": "タスク名",
+      "comment_optional": "コメント（任意）",
+      "add": "+ タスク追加",
+      "delete": "削除",
+      "confirm_delete": "このタスクを削除しますか？"
+    },
+    "kpi": {
+      "monthly": "月間進捗",
+      "yearly": "年間進捗",
+      "year_progress": "年間進捗",
+      "of_year_passed": "今年が経過しました",
+      "done_count": "完了/合計:",
+      "kpi": "KPI:"
+    },
+    "calendar": {
+      "prev_month": "前の月",
+      "next_month": "次の月"
+    },
+    "chart": {
+      "daily_kpi": "日次KPI（%）"
+    },
+    "common": {
+      "saved": "保存しました。"
+    },
+    "errors": {
+      "unable_add": "タスクを追加できませんでした。"
+    }
+  },
+  "uz": {
+    "app": {
+      "name": "Planner Assistant"
+    },
+    "lang": {
+      "en": "Inglizcha",
+      "ru": "Ruscha",
+      "ja": "Yaponcha",
+      "uz": "O'zbekcha"
+    },
+    "nav": {
+      "language_selector": "Til tanlash",
+      "today": "Bugun",
+      "logout": "Chiqish"
+    },
+    "auth": {
+      "login": "Kirish",
+      "register": "Ro'yxatdan o'tish",
+      "create_account": "Hisob yaratish",
+      "username": "Foydalanuvchi nomi",
+      "email": "Email",
+      "password": "Parol",
+      "confirm_password": "Parolni tasdiqlang",
+      "no_account": "Hisobingiz yo'qmi?",
+      "already_have_account": "Hisobingiz bormi?"
+    },
+    "day_comment": {
+      "title": "Kun izohi",
+      "save": "Izohni saqlash",
+      "placeholder": "Bugungi kun uchun eslatma..."
+    },
+    "task": {
+      "title": "Vazifa",
+      "comment": "Izoh",
+      "time": "Vaqt",
+      "check": "Belgi",
+      "actions": "Amallar",
+      "task_title": "Vazifa nomi",
+      "comment_optional": "Izoh (ixtiyoriy)",
+      "add": "+ Vazifa qo'shish",
+      "delete": "O'chirish",
+      "confirm_delete": "Bu vazifani o'chirasizmi?"
+    },
+    "kpi": {
+      "monthly": "Oylik progress",
+      "yearly": "Yillik progress",
+      "year_progress": "Yil progressi",
+      "of_year_passed": "shu yil o'tdi",
+      "done_count": "Bajarildi/Jami:",
+      "kpi": "KPI:"
+    },
+    "calendar": {
+      "prev_month": "Oldingi oy",
+      "next_month": "Keyingi oy"
+    },
+    "chart": {
+      "daily_kpi": "Kunlik KPI (%)"
+    },
+    "common": {
+      "saved": "Saqlandi."
+    },
+    "errors": {
+      "unable_add": "Vazifani qo'shib bo'lmadi."
+    }
+  }
+}

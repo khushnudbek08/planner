@@ -49,21 +49,34 @@ def year_bounds(selected_date: date) -> tuple[date, date]:
     return date(selected_date.year, 1, 1), date(selected_date.year, 12, 31)
 
 
-def build_calendar_weeks(selected_date: date) -> list[list[dict[str, Any]]]:
+def build_calendar_weeks(selected_date: date, task_counts: dict[date, int] | None = None) -> list[list[dict[str, Any]]]:
     month_calendar = calendar.Calendar(firstweekday=0).monthdatescalendar(selected_date.year, selected_date.month)
+    counts = task_counts or {}
     weeks: list[list[dict[str, Any]]] = []
     for week in month_calendar:
         row: list[dict[str, Any]] = []
         for day in week:
+            count = counts.get(day, 0)
             row.append(
                 {
                     "date": day,
                     "in_month": day.month == selected_date.month,
                     "is_selected": day == selected_date,
+                    "has_tasks": count > 0,
+                    "task_count": count,
                 }
             )
         weeks.append(row)
     return weeks
+
+
+def get_dates_with_tasks(user, start_date: date, end_date: date) -> dict[date, int]:  # noqa: ANN001
+    rows = (
+        Task.objects.filter(user=user, date__gte=start_date, date__lte=end_date)
+        .values("date")
+        .annotate(total=Count("id"))
+    )
+    return {row["date"]: int(row["total"]) for row in rows}
 
 
 def get_daily_kpi(user, selected_date: date) -> dict[str, Any]:  # noqa: ANN001

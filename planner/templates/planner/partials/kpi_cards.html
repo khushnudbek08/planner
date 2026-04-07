@@ -1,5 +1,5 @@
 <div class="kpi-card">
-    <h4>Monthly KPI</h4>
+    <h4 data-i18n="kpi.monthly">Monthly progress</h4>
     <div class="progress">
         <div class="progress-fill" style="width: {{ monthly_stats.kpi }}%;"></div>
     </div>
@@ -7,7 +7,7 @@
 </div>
 
 <div class="kpi-card">
-    <h4>Yearly KPI</h4>
+    <h4 data-i18n="kpi.yearly">Year progress</h4>
     <div class="progress">
         <div class="progress-fill" style="width: {{ yearly_stats.kpi }}%;"></div>
     </div>
@@ -15,9 +15,9 @@
 </div>
 
 <div class="kpi-card">
-    <h4>Year Progress</h4>
+    <h4 data-i18n="kpi.year_progress">Year Progress</h4>
     <div class="progress progress-muted">
         <div class="progress-fill progress-fill-muted" style="width: {{ year_progress }}%;"></div>
     </div>
-    <p>{{ year_progress }}% of this year passed</p>
+    <p><span>{{ year_progress }}%</span> <span data-i18n="kpi.of_year_passed">of this year passed</span></p>
 </div>

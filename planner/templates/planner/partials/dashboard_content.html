@@ -1,43 +1,26 @@
-<div id="dashboard-root" class="dashboard-grid">
-    <section class="panel panel-main">
-        <div class="day-header">
-            <span class="btn-secondary">Day</span>
-            <h2>{{ selected_date_label }}</h2>
-            <div class="day-nav">
-                <a
-                    class="link-btn"
-                    hx-get="{% url 'day_view' date_str=selected_date|date:'Y-m-d' %}"
-                    hx-push-url="true"
-                    hx-target="#dashboard-root"
-                    hx-swap="outerHTML"
-                    href="{% url 'day_view' date_str=selected_date_iso %}"
-                >
-                    Refresh
-                </a>
-            </div>
+<div id="dashboard-root" class="dashboard-grid" data-task-dates="{{ task_dates_map_json|escape }}">
+    <section class="panel panel-main left-content">
+        <div class="card-block">
+            {% include "planner/partials/day_comment.html" %}
         </div>
 
-        {% include "planner/partials/day_comment.html" %}
-
-        <div class="table-wrap">
+        <div class="table-wrap card-block">
             <table class="task-table">
                 <thead>
                 <tr>
-                    <th>Task</th>
-                    <th>Comment</th>
-                    <th>Time</th>
-                    <th>Remind</th>
-                    <th>Check</th>
-                    <th>Actions</th>
+                    <th scope="col" data-i18n="task.title">Task</th>
+                    <th scope="col" data-i18n="task.comment">Comment</th>
+                    <th scope="col" data-i18n="task.time">Time</th>
+                    <th scope="col" data-i18n="task.check">Check</th>
+                    <th scope="col" data-i18n="task.actions">Actions</th>
                 </tr>
                 </thead>
                 <tbody id="tasks-body">
                 {% for task in tasks %}
                     {% include "planner/partials/task_row.html" with task=task %}
                 {% empty %}
-                    {% for _ in blank_rows %}
+                    {% for _ in blank_rows|slice:":1" %}
                         <tr class="placeholder-row">
-                            <td></td>
                             <td></td>
                             <td></td>
                             <td></td>
@@ -50,28 +33,32 @@
             </table>
         </div>
 
-        <div class="add-task-block">
+        <div class="add-task-block card-block">
             <form
                 id="add-task-form"
                 class="inline-grid"
                 method="post"
-                hx-post="{% url 'task_add' %}"
-                hx-target="#tasks-body"
-                hx-swap="beforeend"
+                action="{% url 'task_add' %}"
+                aria-label="Add task form"
             >
                 {% csrf_token %}
                 <input type="hidden" name="date" value="{{ selected_date_iso }}">
-                <input type="text" name="title" placeholder="Task title" required>
-                <input type="text" name="comment" placeholder="Comment (optional)">
-                <input type="time" name="time" required>
-                <input type="time" name="remind_time">
-                <button type="submit" class="btn-primary">+ Add Task</button>
+                <label class="sr-only" for="add-task-title" data-i18n="task.task_title">Task title</label>
+                <input id="add-task-title" type="text" name="title" placeholder="Task title" data-i18n-placeholder="task.task_title" aria-describedby="add-task-error" required>
+                <label class="sr-only" for="add-task-comment" data-i18n="task.comment_optional">Comment (optional)</label>
+                <input id="add-task-comment" type="text" name="comment" placeholder="Comment (optional)" data-i18n-placeholder="task.comment_optional" aria-describedby="add-task-error">
+                <label class="sr-only" for="add-task-time" data-i18n="task.time">Time</label>
+                <input id="add-task-time" type="time" name="time" aria-describedby="add-task-error">
+                <button type="submit" class="btn-primary task-add-btn" aria-label="Add task"><span data-i18n="task.add">+ Add Task</span></button>
             </form>
+            <p id="add-task-error" class="muted" style="display:none; margin-top: 8px;" aria-live="polite"></p>
         </div>
 
-        {% include "planner/partials/kpi_summary.html" %}
+        <div class="card-block">
+            {% include "planner/partials/kpi_summary.html" %}
+        </div>
 
-        <div class="chart-wrap">
+        <div class="chart-wrap card-block graph">
             <canvas
                 id="kpi-chart"
                 data-start="{{ month_start_iso }}"
@@ -81,7 +68,7 @@
         </div>
     </section>
 
-    <aside class="panel panel-side">
+    <aside class="panel panel-side right-sidebar">
         <div id="calendar-sidebar">
             {% include "planner/partials/calendar_sidebar.html" %}
         </div>

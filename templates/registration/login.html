@@ -2,14 +2,14 @@
 {% block title %}Login | Planner Assistant{% endblock %}
 {% block content %}
 <div class="auth-card">
-    <h1>Login</h1>
+    <h1 data-i18n="auth.login">Login</h1>
     <form method="post" class="stack-form">
         {% csrf_token %}
         {{ form.non_field_errors }}
-        <label>Username {{ form.username }}</label>
-        <label>Password {{ form.password }}</label>
-        <button type="submit">Login</button>
+        <label><span data-i18n="auth.username">Username</span> {{ form.username }}</label>
+        <label><span data-i18n="auth.password">Password</span> {{ form.password }}</label>
+        <button type="submit" data-i18n="auth.login">Login</button>
     </form>
-    <p>No account? <a href="{% url 'register' %}">Register</a></p>
+    <p><span data-i18n="auth.no_account">No account?</span> <a href="{% url 'register' %}" data-i18n="auth.register">Register</a></p>
 </div>
 {% endblock %}

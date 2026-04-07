@@ -8,12 +8,14 @@
     >
         {% csrf_token %}
         <input type="hidden" name="date" value="{{ selected_date_iso }}">
-        <label for="day-comment-text">Day Comment</label>
-        <textarea id="day-comment-text" name="comment" rows="3" placeholder="Notes for this day...">{{ day_comment.comment }}</textarea>
-        <div class="day-comment-actions">
-            <button type="submit" class="btn-secondary">Save Comment</button>
+        <div class="day-comment-head">
+            <label for="day-comment-text" data-i18n="day_comment.title">Day Comment</label>
+            <button type="submit" class="btn-secondary" aria-label="Save day comment"><span data-i18n="day_comment.save">Save Comment</span></button>
+        </div>
+        <textarea id="day-comment-text" name="comment" rows="3" placeholder="Notes for this day..." data-i18n-placeholder="day_comment.placeholder">{{ day_comment.comment }}</textarea>
+        <div class="day-comment-actions" aria-live="polite">
             {% if saved_message %}
-                <span class="muted">{{ saved_message }}</span>
+                <span class="muted" data-i18n="common.saved">{{ saved_message }}</span>
             {% endif %}
         </div>
     </form>
