@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<config>
+    <source_groups>
+        <source_group_8f1c7ee2-c6aa-46d4-864b-c80fd2314ef2>
+            <name>Python Source Group</name>
+            <python_environment_path>venv</python_environment_path>
+            <source_extensions>
+                <source_extension>.py</source_extension>
+            </source_extensions>
+            <status>enabled</status>
+            <type>Python Source Group</type>
+        </source_group_8f1c7ee2-c6aa-46d4-864b-c80fd2314ef2>
+    </source_groups>
+    <version>8</version>
+</config>

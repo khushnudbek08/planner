@@ -5,3 +5,4 @@ __pycache__/
 .idea/
 ssh
 ssh.pub
+venv/
